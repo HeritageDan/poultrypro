@@ -108,7 +108,7 @@ export default function Feed() {
     <div className="space-y-4">
       <h1 className="text-2xl font-bold">Feed Management</h1>
       {err && <Alert kind="error">{err}</Alert>}
-      {alerts.map(a => <Alert key={a.ft.id} kind={a.stock < 0 ? 'error' : 'warn'}>{a.stock < 0 ? `${a.ft.name}: stock is negative (${int(a.stock)} kg). Record the missing purchase.` : `${a.ft.name}: low stock, ${int(a.stock)} kg left (reorder level ${int(a.reorder_level_kg)} kg).`}</Alert>)}
+      {alerts.map(a => <Alert key={a.ft.id} kind={a.stock < 0 ? 'error' : 'warn'}>{a.stock < 0 ? `${a.ft.name}: stock is negative (${int(a.stock)} kg). Record the missing purchase.` : `${a.ft.name}: low stock, ${int(a.stock)} kg left (reorder level ${int(a.ft.reorder_level_kg)} kg).`}</Alert>)}
       <div className="grid gap-4 md:grid-cols-3">
         <Card><form onSubmit={addType} className="space-y-2"><h2 className="font-semibold">Add feed type</h2>
           <Field label="Name"><input className={inputCls} required value={t.name} onChange={e => setT({ ...t, name: e.target.value })} /></Field>
