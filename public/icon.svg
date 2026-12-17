@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#064e3b" />
+  <circle cx="256" cy="256" r="168" fill="#047857" />
+  <!-- Stylized poultry / farm crest inside safe zone -->
+  <path
+    d="M294 156c-28 0-52 17-62 42l-50 38c-12 9-16 26-9 40l14 28c6 12 18 20 32 20h76c35 0 64-29 64-64 0-16-6-31-16-42 6-8 10-18 10-29 0-18-15-33-33-33h-26z"
+    fill="#ffffff"
+  />
+  <path d="M356 184l28 10-24 18z" fill="#fbbf24" />
+  <circle cx="318" cy="196" r="8" fill="#064e3b" />
+  <path
+    d="M178 352h156"
+    stroke="#a7f3d0"
+    stroke-width="18"
+    stroke-linecap="round"
+  />
+</svg>

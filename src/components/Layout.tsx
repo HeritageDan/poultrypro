@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useAuth } from '../lib/auth';
 import ReminderBanner from './ReminderBanner';
 import SyncBar from './SyncBar';
+import PWAInstallButton from './PWAInstallButton';
 
 const nav = [
   ['/', 'Dashboard', LayoutDashboard], ['/batches', 'Batches', Layers], ['/daily', 'Daily Production', ClipboardList], ['/feed', 'Feed Management', Wheat],
@@ -22,11 +23,12 @@ export default function Layout() {
         <nav className="space-y-1">{nav.map(([to, label, Icon]) => (
           <NavLink key={to} to={to} end={to === '/'} onClick={() => setOpen(false)}
             className={({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${isActive ? 'bg-emerald-700 font-medium' : 'hover:bg-emerald-800'}`}><Icon size={16} />{label}</NavLink>))}</nav>
+        <PWAInstallButton />
         <button onClick={() => void signOut()} className="mt-6 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-emerald-800"><LogOut size={16} />Sign out</button>
         <div className="mt-2 truncate px-3 text-xs text-emerald-300">{session?.user.email}</div>
       </aside>
       <div className="flex-1">
-        <header className="flex items-center gap-2 border-b bg-white px-4 py-3 md:hidden"><button onClick={() => setOpen(!open)} aria-label="Menu"><Menu /></button><span className="font-semibold">PoultryPro</span></header>
+        <header className="flex items-center gap-2 border-b bg-white px-4 py-3 md:hidden"><button onClick={() => setOpen(!open)} aria-label="Menu"><Menu /></button><span className="font-semibold">PoultryPro</span><PWAInstallButton compact /></header>
         <main className="mx-auto max-w-6xl p-4 md:p-6"><SyncBar /><ReminderBanner /><Outlet /></main>
       </div>
     </div>

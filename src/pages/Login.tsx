@@ -1,15 +1,32 @@
 import { FormEvent, useState } from 'react';
-import { supabase } from '../lib/supabase';
-import { Alert, btnCls, Card, Field, inputCls } from '../components/ui';
+import { enableLocalMode, hasRemoteSupabase, isLocalMode, supabase } from '../lib/supabase';
+import { Alert, btnCls, btnGhost, Card, Field, inputCls } from '../components/ui';
 
 export default function Login() {
   const [mode, setMode] = useState<'in' | 'up'>('in'); const [email, setEmail] = useState(''); const [password, setPassword] = useState('');
-  const [msg, setMsg] = useState<string | null>(null); const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null); const [keyErr, setKeyErr] = useState(false); const [busy, setBusy] = useState(false);
   async function submit(e: FormEvent) {
-    e.preventDefault(); setBusy(true); setMsg(null);
-    const { error, data } = mode === 'in' ? await supabase.auth.signInWithPassword({ email, password }) : await supabase.auth.signUp({ email, password });
-    if (error) setMsg(error.message); else if (mode === 'up' && !data.session) setMsg('Account created. Check your email to confirm, then sign in.');
-    setBusy(false);
+    e.preventDefault(); setBusy(true); setMsg(null); setKeyErr(false);
+    try {
+      const { error, data } = mode === 'in'
+        ? await supabase.auth.signInWithPassword({ email, password })
+        : await supabase.auth.signUp({ email, password });
+      if (error) {
+        const isKeyIssue = /api\s*key|unregistered/i.test(error.message);
+        setKeyErr(isKeyIssue);
+        setMsg(
+          isKeyIssue
+            ? `${error.message}. Verify that VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY belong to the same active Supabase project (with no extra spaces), or continue in Offline Local Mode below.`
+            : error.message,
+        );
+      } else if (mode === 'up' && !data.session) {
+        setMsg('Account created. Check your email to confirm, then sign in.');
+      }
+    } catch (err) {
+      setMsg((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <div className="mx-auto mt-16 max-w-sm p-4"><Card className="space-y-4">
@@ -20,6 +37,11 @@ export default function Login() {
         {msg && <Alert kind="error">{msg}</Alert>}
         <button className={`${btnCls} w-full`} disabled={busy}>{busy ? 'Please wait...' : mode === 'in' ? 'Sign in' : 'Create account'}</button>
       </form>
-      <button className="text-sm text-emerald-700 underline" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>{mode === 'in' ? 'New here? Create an account' : 'Have an account? Sign in'}</button>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <button className="text-sm text-emerald-700 underline" onClick={() => setMode(mode === 'in' ? 'up' : 'in')}>{mode === 'in' ? 'New here? Create an account' : 'Have an account? Sign in'}</button>
+        {hasRemoteSupabase && !isLocalMode && keyErr && (
+          <button type="button" className={btnGhost} onClick={enableLocalMode}>Use Offline Local Mode</button>
+        )}
+      </div>
     </Card></div>);
 }
